@@ -419,96 +419,104 @@ Patch3: Medium
 - Use AWS Simple Notification Service (SNS) to send notifications via email, SMS, or Slack webhooks.
 - You can configure SNS topics to manage different types of notifications.
 
-###  Step 24: Automating Notification Delivery via Slack  <br> AWS Configuration Steps  <br>  Create an SNS Topic:  
-- Log in to the AWS Management Console.
-- Navigate to the Simple Notification Service (SNS).
-- Click "Create Topic" and give it a name, such as "MySlackNotifications."
+###  Step 24: Automating Notification Delivery via Slack
+- AWS Configuration Steps
+1. Create an SNS Topic:
+ - Log in to the AWS Management Console.
+ - Navigate to the Simple Notification Service (SNS).
+ - Click "Create Topic" and give it a name, such as "MySlackNotifications."
+2. Define Subscriptions:
+ - Within the SNS topic settings, click "Create Subscription."
+ - Choose the protocol "HTTPS."
+ - In the "Endpoint" field, provide the Slack webhook URL.
+ - Confirm the subscription by clicking "Create Subscription."
+3. Access Policy Configuration:
+ - In the SNS topic settings, go to the "Access Policy" section.
+ - Ensure that the policy allows publishing messages to the topic.
+ - Modify the policy if needed to grant the required permissions.
+4. AWS Lambda Function (Optional):
+ - If you're using Lambda to automate notifications, create a Lambda function that sends messages to the SNS topic.
+ - Configure the function to process events and publish messages to the SNS topic.
+5. Slack Configuration Steps
+ - Create a Slack App:
+   - Log in to your Slack workspace.
+   - Navigate to the Slack API website.
+ - Create a new Slack app for receiving notifications.
+   - Configure Incoming Webhooks:
+     - In the Slack app settings, navigate to "Incoming Webhooks."
+     - Activate incoming webhooks and create a new webhook.
+     - Customize the webhook's name, icon, and default channel.
+ - Obtain Webhook URL:
+   - Once the webhook is created, you'll receive a unique URL.
+   - This URL is used to send messages to your Slack channel.
+ - Test the Integration:
+   - Test the integration by sending a sample message to the webhook URL.
+   - Verify that the message appears in your Slack channel.
+ - Integrate AWS SNS and Slack:
+   - In the AWS SNS topic settings, ensure that the subscription endpoint is the Slack webhook URL.
+   - When SNS events occur, messages will be sent to Slack.
+ - Monitor and Maintain
+   - Regularly monitor the integration to ensure notifications are delivered as expected.
+   - Adjust Lambda function settings, IAM permissions, and notification configurations if needed to maintain a smooth patch management and compliance process.
 
-###  Step 25: Define Subscriptions:  
-- Within the SNS topic settings, click "Create Subscription."
-- Choose the protocol "HTTPS."
-- In the "Endpoint" field, provide the Slack webhook URL.
-- Confirm the subscription by clicking "Create Subscription."
+### Step 25: Set Up Slack and Email Notifications
+- Slack Notifications
+1. Define Subscriptions for Slack Notifications:
+ - Within the SNS topic settings (created in Step 24), click "Create Subscription."
+ - Choose the protocol "HTTPS."
+ - In the "Endpoint" field, provide the Slack webhook URL.
+ - Confirm the subscription by clicking "Create Subscription."
+2. Access Policy Configuration for Slack Notifications:
+ - In the SNS topic settings (created in Step 24), go to the "Access Policy" section.
+ - Ensure that the policy allows publishing messages to the topic.
+ - Modify the policy if needed to grant the required permissions.
+3. AWS Lambda Function for Slack Notifications (Optional):
+ - If you're using Lambda to automate notifications, create a Lambda function that sends messages to the SNS topic (created in Step 24).
+ - Configure the function to process events and publish messages to the SNS topic.
+4. Configure Slack App:
+ - Log in to your Slack workspace.
+ - Navigate to the Slack API website.
+ - Create a new Slack app for receiving notifications.
+5. Incoming Webhooks for Slack:
+ - In the Slack app settings (created in Step 28), navigate to "Incoming Webhooks."
+ - Activate incoming webhooks and create a new webhook.
+ - Customize the webhook's name, icon, and default channel.
+6. Obtain Slack Webhook URL:
+ - Once the webhook is created (Step 29), you'll receive a unique URL.
+ - This URL is used to send messages to your Slack channel.
+7. Test Slack Integration:
+ - Test the integration by sending a sample message to the Slack webhook URL (created in Step 29).
+ - Verify that the message appears in your Slack channel.
+8. Integrate AWS SNS and Slack:
+ - In the AWS SNS topic settings (created in Step 24), ensure that the subscription endpoint is the Slack webhook URL (created in Step 29).
+ - When SNS events occur, messages will be sent to Slack.
+9. Monitor and Maintain Slack Integration:
+ - Regularly monitor the integration to ensure notifications are delivered as expected.
+ - Adjust Lambda function settings (if used), IAM permissions, and notification configurations if needed to maintain a smooth patch management and compliance process.
 
-###  Step 26: Access Policy Configuration:  
-- In the SNS topic settings, go to the "Access Policy" section.
-- Ensure that the policy allows publishing messages to the topic.
-- Modify the policy if needed to grant the required permissions.
-
-###  Step 27: AWS Lambda Function (Optional):  
-- If you're using Lambda to automate notifications, create a Lambda function that sends messages to the SNS topic.
-- Configure the function to process events and publish messages to the SNS topic.
-
-###  Step 28: Slack Configuration Steps  <br> Create a Slack App:  
-- Log in to your Slack workspace.
-- Navigate to the Slack API website.
-- Create a new Slack app for receiving notifications.
-
-###  Step 30th: Configure Incoming Webhooks:  
-- In the Slack app settings, navigate to "Incoming Webhooks."
-- Activate incoming webhooks and create a new webhook.
-- Customize the webhook's name, icon, and default channel.
-
-###  Step 31: Obtain Webhook URL:  
-- Once the webhook is created, you'll receive a unique URL.
-- This URL is used to send messages to your Slack channel.
-
-###  Step 32: Test the Integration:  
-- Test the integration by sending a sample message to the webhook URL.
-- Verify that the message appears in your Slack channel.
-
-###  Step 33: Integrate AWS SNS and Slack:  
-- In the AWS SNS topic settings, ensure that the subscription endpoint is the Slack webhook URL.
-- When SNS events occur, messages will be sent to Slack.
-
-### Step 34: Monitor and Maintain
-- Regularly monitor the integration to ensure notifications are delivered as expected.
-- Adjust Lambda function settings, IAM permissions, and notification configurations if needed to maintain a smooth patch management and compliance process.
-
-###  Step 35: Automating Notification Delivery via Email  <br> AWS Configuration Steps <br> Create an SNS Topic:  
-- Log in to the AWS Management Console.
-- Navigate to the Simple Notification Service (SNS).
-- Click "Create Topic" and give it a name, such as "MyEmailNotifications."
-
-###  Step 36: Define Subscriptions:  
-- Within the SNS topic settings, click "Create Subscription."
-- Choose the protocol "Email."
-- Enter the email addresses to which you want to send notifications.
-- Confirm the subscription by responding to the confirmation email sent to the specified email addresses.
-
-###  Step 37: Access Policy Configuration:  
-- In the SNS topic settings, go to the "Access Policy" section.
-- Ensure that the policy allows publishing messages to the topic.
-- Modify the policy if needed to grant the required permissions.
-
-###  Step 38: AWS Lambda Function (Optional):  
-- If you're using Lambda to automate notifications, create a Lambda function that sends messages to the SNS topic.
-- Configure the function to process events and publish messages to the SNS topic.
-
-###  Step 39: Email Configuration Steps  <br> Check Email Service Support:  
-- Ensure that the email addresses you provided are valid and have access to the email service you intend to use.
-
-###  Step 40: Access Your Email Service:  
-- Log in to your email service (e.g., Gmail, Outlook, or another email provider).
-- Consider creating a filter or label for AWS notifications to keep them organized in your inbox.
-Whitelist AWS SNS Email Address (if needed) to keep them out of your spam or junk folder. Consider whitelisting SNS email address.
-
-###  Step 41: Test the Integration:  
-- Trigger an SNS event or Lambda function that publishes a test message to the SNS topic.
-- Verify that the email notifications are sent to the specified email addresses.
-
-###  Step 42: Monitor and Maintain:  
-- Regularly monitor your email inbox for notifications.
-- Adjust email filters, labels, or settings if needed to manage notifications effectively.
-
-### Step 43: AWS Config for Enhanced Monitoring and Compliance Tracking
-- Enable AWS Config to monitor configuration changes across your AWS resources.
-- Define configuration rules to ensure instances comply with patch management policies. 
-- Configure SNS topics within AWS Config for compliance change notifications.
-
-###  Step 44: Create Configuration Rules:  
-- Define custom or use predefined configuration rules that are tailored to Windows patching compliance. For example, ensure instances are running with specific patch levels.
-
-###  Step 45: Notification Configuration:  
-- Set up SNS topics for notifications within AWS Config.
-- Configure rules to send notifications when compliance changes are detected.
+10. Email Notifications
+ - Define Email Subscriptions:
+   - Within the SNS topic settings (created in Step 34), click "Create Subscription."
+   - Choose the protocol "Email."
+   - Enter the email addresses to which you want to send notifications.
+   - Confirm the subscription by responding to the confirmation email sent to the specified email addresses.
+11. Access Policy Configuration for Email:
+   - In the SNS topic settings (created in Step 34), go to the "Access Policy" section.
+   - Ensure that the policy allows publishing messages to the topic.
+   - Modify the policy if needed to grant the required permissions.
+12. AWS Lambda Function for Email Notifications (Optional):
+   - If you're using Lambda to automate notifications, create a Lambda function that sends messages to the SNS topic (created in Step 34).
+   - Configure the function to process events and publish messages to the SNS topic.
+13. Email Configuration Steps:
+   - Check Email Service Support:
+     - Ensure that the email addresses you provided are valid and have access to the email service you intend to use.
+     - Access Your Email Service:
+ - Log in to your email service (e.g., Gmail, Outlook, or another email provider).
+ - Consider creating a filter or label for AWS notifications to keep them organized in your inbox.
+ - Whitelist AWS SNS Email Address (if needed) to keep them out of your spam or junk folder. Consider whitelisting SNS email address.
+14. Test Email Integration:
+   - Trigger an SNS event or Lambda function (if used) that publishes a test message to the SNS topic (created in Step 34).
+   - Verify that the email notifications are sent to the specified email addresses.
+15. Monitor and Maintain Email Notifications:
+   - Regularly monitor your email inbox for notifications.
+   - Adjust email filters, labels, or settings if needed to manage notifications effectively.
