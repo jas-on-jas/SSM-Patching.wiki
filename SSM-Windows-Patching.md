@@ -530,3 +530,7 @@ Patch3: Medium
 15. Monitor and Maintain Email Notifications:
    - Regularly monitor your email inbox for notifications.
    - Adjust email filters, labels, or settings if needed to manage notifications effectively.
+
+###  Step 26: Testing and Deployment
+- Test your Lambda function to ensure it successfully scans compliance data and triggers notifications.
+- Deploy the Lambda function and CloudWatch Events rule to automate compliance checks and notifications.
