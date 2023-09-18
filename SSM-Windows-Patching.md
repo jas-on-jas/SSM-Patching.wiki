@@ -1,16 +1,17 @@
 # SSM Patching (Windows)
 
 ### Automating Patch Management and Compliance Checks in AWS
-- Automating the installation of patches and ensuring compliance across your AWS instances is crucial for maintaining security and system stability.
-- This guide provides a detailed step-by-step process for automating patch management and compliance checks.
-- Inside of AWS using AWS Systems Manager, AWS Lambda, and other AWS services.
+ - Automating the installation of patches and ensuring compliance across your AWS instances is crucial for maintaining security and system stability.
+ - This guide provides a detailed step-by-step process for automating patch management and compliance checks.
+ - Inside of AWS using AWS Systems Manager, AWS Lambda, and other AWS services.
 
 ### Prerequisites
-- Before you begin, ensure you have the following prerequisites in place:
-- AWS Account: You should have an active AWS account with the necessary permissions to create and configure AWS resources.
-- AWS CLI: Install and configure the AWS Command Line Interface (CLI) to interact with AWS services.
+ - Before you begin, ensure you have the following prerequisites in place:
+ - AWS Account: You should have an active AWS account with the necessary permissions to create and configure AWS resources.
+ - AWS CLI: Install and configure the AWS Command Line Interface (CLI) to interact with AWS services.
 
-### Step 1: Create an IAM Role <br> Create an IAM role with the appropriate permissions for AWS Lambda to interact with AWS Systems Manager:
+### Step 1: Create an IAM Role
+ - Create an IAM role with the appropriate permissions for AWS Lambda to interact with AWS Systems Manager:
 1. Log in to the AWS Management Console.
 2. Navigate to the IAM service.
 3. Click "Roles" in the left navigation pane.
@@ -41,14 +42,15 @@
 8. In the approval rule configuration, you can specify criteria for approval, including classification, severity, etc.
 9. Save the approval rule.
 
-### Step 4: Create an SNS Topic for Notifications <br> To receive notifications about compliance changes, create an SNS topic. Here's how:
-- Log in to the AWS Management Console.
-- Navigate to the Simple Notification Service (SNS).
-- Click "Create topic" and give it a name, e.g., "MyComplianceNotifications."
-- Define subscriptions, such as via Slack, email addresses etc for receiving notifications.
-- Configure access policies to allow publishing messages to the topic.
-- Go back to your Patch Baseline in Systems Manager.
-- In the baseline's configuration, under "Approval rules," set up notifications to the SNS topic you created.
+### Step 4: Create an SNS Topic for Notifications
+ - To receive notifications about compliance changes, create an SNS topic. Here's how:
+   - Log in to the AWS Management Console.
+   - Navigate to the Simple Notification Service (SNS).
+   - Click "Create topic" and give it a name, e.g., "MyComplianceNotifications."
+   - Define subscriptions, such as via Slack, email addresses etc for receiving notifications.
+   - Configure access policies to allow publishing messages to the topic.
+   - Go back to your Patch Baseline in Systems Manager.
+   - In the baseline's configuration, under "Approval rules," set up notifications to the SNS topic you created.
 
 ###  Step 5: SSM Run Command and kicking off patching 
 1. In AWS Systems Manager, navigate to "Run Command."
@@ -111,14 +113,16 @@
 4. Configure SNS notifications to alert you when compliance status changes.
 5. Use AWS CloudWatch Events to trigger additional actions based on compliance changes.
 
-###  Step 13: Automating Patch Scheduling  <br> AWS Lambda Function Setup:
-- Log in to the AWS Management Console.
-- Navigate to Lambda and create a new function.
-- Choose "Author from scratch" and configure the basic settings.
-- In the function code, use the AWS SDK to interact with Systems Manager Patch Manager. You can use the boto3 library for Python scripts.
-- Define the necessary IAM role with permissions for Systems Manager.
+###  Step 13: Automating Patch Scheduling 
+ - AWS Lambda Function Setup:
+   - Log in to the AWS Management Console.
+   - Navigate to Lambda and create a new function.
+   - Choose "Author from scratch" and configure the basic settings.
+   - In the function code, use the AWS SDK to interact with Systems Manager Patch Manager. You can use the boto3 library for Python scripts.
+   - Define the necessary IAM role with permissions for Systems Manager.
 
-###  Step 14: Configure CloudWatch Events Rule <br> CloudWatch Events will trigger the Lambda function based on your desired schedule:
+###  Step 14: Configure CloudWatch Events Rule
+ - CloudWatch Events will trigger the Lambda function based on your desired schedule:
 1. Log in to the AWS Management Console.
 2. Navigate to CloudWatch.
 3. Click "Rules" in the left-hand menu. 
@@ -137,9 +141,10 @@
 - In your Lambda function code, use the AWS SDK to create patching tasks.
 - Ensure that maintenance windows and prerequisites are met based on your defined schedule
 
-###  Step 17: Automating Compliance Checks <br> Lambda Function Development:
-- Create a new Lambda function or use an existing one.
-- In the function code, utilize the AWS SDK to scan Systems Manager compliance data.
+###  Step 17: Automating Compliance Checks
+ - Lambda Function Development:
+  - Create a new Lambda function or use an existing one.
+  - In the function code, utilize the AWS SDK to scan Systems Manager compliance data.
 
 ###  Step 18: Scheduled Execution:  
 - Configure the CloudWatch Events rule, similar to patch scheduling, to trigger the Lambda function periodically.
@@ -151,7 +156,9 @@
 - Set up notification mechanisms within your Lambda function.
 - Use AWS SNS for sending notifications via email, SMS, or webhooks.
 
-###  Step 20: Automating Compliance Checks <br> Set up AWS Lambda Function for Patch Scheduling <br> AWS Lambda will automate the patch scheduling process:
+###  Step 20: Automating Compliance Checks
+ - Set up AWS Lambda Function for Patch Scheduling
+   - AWS Lambda will automate the patch scheduling process:
 1. Log in to the AWS Management Console.
 2. Navigate to the Lambda service.
 3. Create a new Lambda function using the "Author from scratch" option.
@@ -162,8 +169,9 @@
 5. Use the following code as a template to interact with AWS Systems Manager Patch Manager.
 6. Replace 'MyApp/PatchGroup' '/MyApp/SlackWebhookURL' and '/MyApp/ErrorSlackWebhookURL' values in the code
 
-###  Step 21: Function Code <br> Write Code to Scan Systems Manager Compliance Data:
-- Inside your Lambda function code, use the Boto3 library to interact with AWS services.
+###  Step 21: Function Code
+ - Write Code to Scan Systems Manager Compliance Data:
+ - Inside your Lambda function code, use the Boto3 library to interact with AWS services.
 
 ```python
 
@@ -403,42 +411,44 @@ Patch2: High
 Patch3: Medium
 ```
 
-###  Step 22: Scheduled Execution  <br> Configure CloudWatch Events Rule:  
-- Log in to the AWS Management Console.
-- Navigate to CloudWatch.
-- Click "Rules" in the left-hand menu.
-- Click "Create Rule."
-- In the "Event Source" section, choose "Event Source Type" as "Event Source Created by CloudWatch Events."
-- In the "Targets" section, add your Lambda function created earlier.
-- Define a schedule expression to specify how often the rule should trigger the Lambda function (e.g., daily, weekly).
-- Click "Configure details" and provide a name and description for your rule.
-- Click "Create Rule."
+###  Step 22: Scheduled Execution
+ - Configure CloudWatch Events Rule:   
+   - Log in to the AWS Management Console.
+   - Navigate to CloudWatch.
+   - Click "Rules" in the left-hand menu.
+   - Click "Create Rule."
+   - In the "Event Source" section, choose "Event Source Type" as "Event Source Created by CloudWatch Events."
+   - In the "Targets" section, add your Lambda function created earlier.
+   - Define a schedule expression to specify how often the rule should trigger the Lambda function (e.g., daily, weekly).
+   - Click "Configure details" and provide a name and description for your rule.
+   - Click "Create Rule."
 
-###  Step 23: Triggering Notifications <br> Set up Notification Mechanisms:  
-- Inside your Lambda function code, after identifying non-compliant instances based on your compliance rules, implement code to trigger notifications.
-- Use AWS Simple Notification Service (SNS) to send notifications via email, SMS, or Slack webhooks.
-- You can configure SNS topics to manage different types of notifications.
+###  Step 23: Triggering Notifications
+ - Set up Notification Mechanisms:  
+   - Inside your Lambda function code, after identifying non-compliant instances based on your compliance rules, implement code to trigger notifications.
+   - Use AWS Simple Notification Service (SNS) to send notifications via email, SMS, or Slack webhooks.
+   - You can configure SNS topics to manage different types of notifications.
 
 ###  Step 24: Automating Notification Delivery via Slack
 - AWS Configuration Steps
 1. Create an SNS Topic:
- - Log in to the AWS Management Console.
- - Navigate to the Simple Notification Service (SNS).
- - Click "Create Topic" and give it a name, such as "MySlackNotifications."
+   - Log in to the AWS Management Console.
+   - Navigate to the Simple Notification Service (SNS).
+   - Click "Create Topic" and give it a name, such as "MySlackNotifications."
 2. Define Subscriptions:
- - Within the SNS topic settings, click "Create Subscription."
- - Choose the protocol "HTTPS."
- - In the "Endpoint" field, provide the Slack webhook URL.
- - Confirm the subscription by clicking "Create Subscription."
+   - Within the SNS topic settings, click "Create Subscription."
+   - Choose the protocol "HTTPS."
+   - In the "Endpoint" field, provide the Slack webhook URL.
+   - Confirm the subscription by clicking "Create Subscription."
 3. Access Policy Configuration:
- - In the SNS topic settings, go to the "Access Policy" section.
- - Ensure that the policy allows publishing messages to the topic.
- - Modify the policy if needed to grant the required permissions.
+   - In the SNS topic settings, go to the "Access Policy" section.
+   - Ensure that the policy allows publishing messages to the topic.
+   - Modify the policy if needed to grant the required permissions.
 4. AWS Lambda Function (Optional):
- - If you're using Lambda to automate notifications, create a Lambda function that sends messages to the SNS topic.
- - Configure the function to process events and publish messages to the SNS topic.
+   - If you're using Lambda to automate notifications, create a Lambda function that sends messages to the SNS topic.
+   - Configure the function to process events and publish messages to the SNS topic.
 5. Slack Configuration Steps
- - Create a Slack App:
+   - Create a Slack App:
    - Log in to your Slack workspace.
    - Navigate to the Slack API website.
  - Create a new Slack app for receiving notifications.
@@ -462,37 +472,37 @@ Patch3: Medium
 ### Step 25: Set Up Slack and Email Notifications
 - Slack Notifications
 1. Define Subscriptions for Slack Notifications:
- - Within the SNS topic settings (created in Step 24), click "Create Subscription."
- - Choose the protocol "HTTPS."
- - In the "Endpoint" field, provide the Slack webhook URL.
- - Confirm the subscription by clicking "Create Subscription."
+   - Within the SNS topic settings (created in Step 24), click "Create Subscription."
+   - Choose the protocol "HTTPS."
+   - In the "Endpoint" field, provide the Slack webhook URL.
+   - Confirm the subscription by clicking "Create Subscription."
 2. Access Policy Configuration for Slack Notifications:
- - In the SNS topic settings (created in Step 24), go to the "Access Policy" section.
- - Ensure that the policy allows publishing messages to the topic.
- - Modify the policy if needed to grant the required permissions.
+   - In the SNS topic settings (created in Step 24), go to the "Access Policy" section.
+   - Ensure that the policy allows publishing messages to the topic.
+   - Modify the policy if needed to grant the required permissions.
 3. AWS Lambda Function for Slack Notifications (Optional):
- - If you're using Lambda to automate notifications, create a Lambda function that sends messages to the SNS topic (created in Step 24).
- - Configure the function to process events and publish messages to the SNS topic.
+   - If you're using Lambda to automate notifications, create a Lambda function that sends messages to the SNS topic (created in Step 24).
+   - Configure the function to process events and publish messages to the SNS topic.
 4. Configure Slack App:
- - Log in to your Slack workspace.
- - Navigate to the Slack API website.
- - Create a new Slack app for receiving notifications.
+   - Log in to your Slack workspace.
+   - Navigate to the Slack API website.
+   - Create a new Slack app for receiving notifications.
 5. Incoming Webhooks for Slack:
- - In the Slack app settings (created in Step 28), navigate to "Incoming Webhooks."
- - Activate incoming webhooks and create a new webhook.
- - Customize the webhook's name, icon, and default channel.
+   - In the Slack app settings (created in Step 28), navigate to "Incoming Webhooks."
+   - Activate incoming webhooks and create a new webhook.
+   - Customize the webhook's name, icon, and default channel.
 6. Obtain Slack Webhook URL:
- - Once the webhook is created (Step 29), you'll receive a unique URL.
- - This URL is used to send messages to your Slack channel.
+   - Once the webhook is created (Step 29), you'll receive a unique URL.
+   - This URL is used to send messages to your Slack channel.
 7. Test Slack Integration:
- - Test the integration by sending a sample message to the Slack webhook URL (created in Step 29).
- - Verify that the message appears in your Slack channel.
+   - Test the integration by sending a sample message to the Slack webhook URL (created in Step 29).
+   - Verify that the message appears in your Slack channel.
 8. Integrate AWS SNS and Slack:
- - In the AWS SNS topic settings (created in Step 24), ensure that the subscription endpoint is the Slack webhook URL (created in Step 29).
- - When SNS events occur, messages will be sent to Slack.
+   - In the AWS SNS topic settings (created in Step 24), ensure that the subscription endpoint is the Slack webhook URL (created in Step 29).
+   - When SNS events occur, messages will be sent to Slack.
 9. Monitor and Maintain Slack Integration:
- - Regularly monitor the integration to ensure notifications are delivered as expected.
- - Adjust Lambda function settings (if used), IAM permissions, and notification configurations if needed to maintain a smooth patch management and compliance process.
+   - Regularly monitor the integration to ensure notifications are delivered as expected.
+   - Adjust Lambda function settings (if used), IAM permissions, and notification configurations if needed to maintain a smooth patch management and compliance process.
 
 10. Email Notifications
  - Define Email Subscriptions:
