@@ -1,6 +1,26 @@
 # SSM Patching (Windows)
 
-###   Automating installation and updating of the SSM Agent using State Manager; Create a custom association document
+### Automating Patch Management and Compliance Checks in AWS
+- Automating the installation of patches and ensuring compliance across your AWS instances is crucial for maintaining security and system stability.
+- This guide provides a detailed step-by-step process for automating patch management and compliance checks.
+- Inside of AWS using AWS Systems Manager, AWS Lambda, and other AWS services.
+
+### Prerequisites
+- Before you begin, ensure you have the following prerequisites in place:
+- AWS Account: You should have an active AWS account with the necessary permissions to create and configure AWS resources.
+- AWS CLI: Install and configure the AWS Command Line Interface (CLI) to interact with AWS services.
+
+### Step 1: Create an IAM Role <br> Create an IAM role with the appropriate permissions for AWS Lambda to interact with AWS Systems Manager:
+1. Log in to the AWS Management Console.
+2. Navigate to the IAM service.
+3. Click "Roles" in the left navigation pane.
+4. Click "Create role."
+5. Choose "AWS service" as the type of trusted entity.
+6. In the "Use case" section, select "Lambda."
+7. Attach policies such as AWSLambda_FullAccess and AmazonSSMReadOnlyAccess to this role.
+8. Complete the role creation process.
+
+### Step 2: Automating installation and updating of the SSM Agent using State Manager; Create a custom association document
 1. Open the AWS Management Console.
 2. Navigate to AWS Systems Manager.
 3. In the left navigation pane, choose "State Manager."
@@ -10,7 +30,7 @@
 7. In the "Association document details" section, create a JSON document specifying the steps required for SSM Agent installation and update.
 8. Review and create the association.
 
-###   Updating Patch Baselines
+### Step 3: Updating Patch Baselines
 1. In the AWS Management Console, navigate to AWS Systems Manager.
 2. In the left navigation pane, choose "Patch Manager."
 3. Click "Patch baselines" to view available baselines.
@@ -21,14 +41,16 @@
 8. In the approval rule configuration, you can specify criteria for approval, including classification, severity, etc.
 9. Save the approval rule.
 
-###  Setting up to receive notifications when new patches are released in Patch Baselines
-1. In the AWS Management Console, navigate to Amazon SNS.
-2. Create a new topic for patch notifications.
-3. Configure the topic to send notifications via email, SMS, or even a webhook.
-4. Go back to your Patch Baseline in Systems Manager.
-5. In the baseline's configuration, under "Approval rules," set up notifications to the SNS topic you created.
+### Step 4: Create an SNS Topic for Notifications <br> To receive notifications about compliance changes, create an SNS topic. Here's how:
+- Log in to the AWS Management Console.
+- Navigate to the Simple Notification Service (SNS).
+- Click "Create topic" and give it a name, e.g., "MyComplianceNotifications."
+- Define subscriptions, such as via Slack, email addresses etc for receiving notifications.
+- Configure access policies to allow publishing messages to the topic.
+- Go back to your Patch Baseline in Systems Manager.
+- In the baseline's configuration, under "Approval rules," set up notifications to the SNS topic you created.
 
-###  SSM Run Command and kicking off patching 
+###  Step 5: SSM Run Command and kicking off patching 
 1. In AWS Systems Manager, navigate to "Run Command."
 2. Click "Run a command."
 3. In the "Command document" list, choose "AWS-RunPatchBaseline" for patching.
@@ -36,7 +58,7 @@
 5. Configure any additional parameters, if necessary.
 6. Run the command.
 
-###  Monitoring patches and notifications  
+###  Step 6: Monitoring patches and notifications  
 1. In the AWS Management Console, navigate to AWS Systems Manager.
 2. Go to "Patch Manager" and select "Patch compliance."
 3. Here, you can see the compliance status of your instances.
@@ -44,14 +66,14 @@
 5. Add subscriptions for your team, like Slack webhooks or email addresses.
 6. Whenever there's a compliance change, SSM will send notifications to the subscribed endpoints.
 
-###  SSM Association Compliance  
+###  Step 7: SSM Association Compliance  
 1. In AWS Systems Manager, navigate to "Compliance" under "Patch Manager."
 2. You can view the compliance status of your instances here.
 3. For detailed reports, go to "Create an association compliance report."
 4. Configure the report details, including the association ID and compliance type.
 5. Generate the report.
 
-###  Automating instance reboots  
+###  Step 8: Automating instance reboots  
 1. In the AWS Management Console, navigate to AWS Systems Manager.
 2. Go to "Run Command."
 3. Choose "Run a command."
@@ -60,7 +82,7 @@
 6. In the command parameters, use PowerShell to schedule a reboot. For example: Restart-Computer -Force -Wait
 7. Run the command.
 
-###  SSM Automation for rollback in case a patch goes awry
+###  Step 9: SSM Automation for rollback in case a patch goes awry
 1. In AWS Systems Manager, go to "Automation."
 2. Click "Execute automation."
 3. Select the desired automation document, like "AWS-RollbackPatch."
@@ -68,92 +90,320 @@
 5. Configure any additional parameters required for the rollback.
 6. Run the automation.
 
-###  Create maintenance windows for scheduled patching to minimize disruption
+###  Step 10: Create maintenance windows for scheduled patching to minimize disruption
 1. In AWS Systems Manager, go to "Maintenance Windows."
 2. Click "Create maintenance window."
 3. Configure the maintenance window settings, including the schedule, duration, and targets (instances).
 4. Add tasks to the maintenance window, specifying which patches to install and when.
 5. Save and activate the maintenance window.
 
-###  Patch approval process: Set up rules to ensure patches are tested before production deployment
+###  Step 11: Patch approval process: Set up rules to ensure patches are tested before production deployment
 1. In AWS Systems Manager, go to "Patch Manager."
 2. Configure patch baselines as we discussed earlier.
 3. In the "Approval rules" section, set up a manual approval rule.
 4. Specify the approval process, such as involving a designated team member or using SNS for notification.
 5. Approve patches once they've been tested and are ready for production.
 
-###  Address reporting and compliance auditing
+###  Step 12: Address reporting and compliance auditing
 1. In AWS Systems Manager, navigate to "Compliance" under "Patch Manager."
 2. Use predefined or custom filters to generate compliance reports.
 3. Schedule reports to run at regular intervals.
 4. Configure SNS notifications to alert you when compliance status changes.
 5. Use AWS CloudWatch Events to trigger additional actions based on compliance changes.
 
-###  Automating Patch Scheduling  <br> AWS Lambda Function Setup:
+###  Step 13: Automating Patch Scheduling  <br> AWS Lambda Function Setup:
 - Log in to the AWS Management Console.
 - Navigate to Lambda and create a new function.
 - Choose "Author from scratch" and configure the basic settings.
 - In the function code, use the AWS SDK to interact with Systems Manager Patch Manager. You can use the boto3 library for Python scripts.
 - Define the necessary IAM role with permissions for Systems Manager.
 
-###  CloudWatch Events Rule:  
-- Go to CloudWatch in the AWS Management Console.
-- Create a new rule.
-- Choose "Event Source" as "Event Source Type" and select "Event Source Name."
-- Configure the event schedule using cron expressions or rate expressions, depending on your desired frequency.
+###  Step 14: Configure CloudWatch Events Rule <br> CloudWatch Events will trigger the Lambda function based on your desired schedule:
+1. Log in to the AWS Management Console.
+2. Navigate to CloudWatch.
+3. Click "Rules" in the left-hand menu. 
+4. Click "Create Rule."
+5. In the "Event Source" section, choose "Event Source Type" as "Event Source Created by CloudWatch Events."
+6. Add your Lambda function as the target.
+7. Define a schedule expression (e.g., cron or rate expression) for when the rule should trigger the Lambda function (e.g., daily or weekly).  
+8. Provide a name and description for your rule.
+9. Create the rule.
 
-###  Lambda Function Trigger:  
-- In the CloudWatch Events rule configuration, add a target.
-- Select the Lambda function you created earlier.
-- Configure the input parameters if needed.
+###  Step 15: Define Patch Baseline and Target Instances
+- Define your patch baseline in AWS Systems Manager Patch Manager, specifying the patches to apply.
+- Ensure your instances are tagged appropriately or organized into Systems Manager groups based on criteria like environment or application.
 
-###  Patch Baseline and Target Instances:  
-- Define your patch baseline in Systems Manager Patch Manager. This includes specifying the patches to apply.
-- Ensure your instances are tagged appropriately or organized in Systems Manager groups based on criteria like environment or application.
-
-###  Scheduling Tasks:  
+###  Step 16: Scheduling Patching Tasks
 - In your Lambda function code, use the AWS SDK to create patching tasks.
-- Ensure that maintenance windows and prerequisites are met based on your defined schedule.
+- Ensure that maintenance windows and prerequisites are met based on your defined schedule
 
-###  Automating Compliance Checks <br> Lambda Function Development:
+###  Step 17: Automating Compliance Checks <br> Lambda Function Development:
 - Create a new Lambda function or use an existing one.
 - In the function code, utilize the AWS SDK to scan Systems Manager compliance data.
 
-###  Scheduled Execution:  
+###  Step 18: Scheduled Execution:  
 - Configure the CloudWatch Events rule, similar to patch scheduling, to trigger the Lambda function periodically.
 
-###  Check for Compliance:  
+### Step 19: Check for Compliance:  
 - In your Lambda code, use the AWS SDK to check for compliance across instances.
-- Implement logic to identify non-compliant instances based on your compliance rules.
-
-  Triggering Notifications:  
+- Implement logic to identify non-compliant instances based on your compliance rules. (Reference Lambda Code Below)
+### Triggering Notifications:  
 - Set up notification mechanisms within your Lambda function.
 - Use AWS SNS for sending notifications via email, SMS, or webhooks.
 
-####  Automating Compliance Checks <br> Lambda Function Development <br> Create a New Lambda Function:
-- Log in to the AWS Management Console.
-- Navigate to Lambda.
-- Click "Create Function."
-- Choose "Author from scratch."
-- Configure the basic settings:
-  -   Function Name: Give your function a unique name (e.g., "ComplianceChecker").
-  -   Runtime: Select a runtime compatible with your code (e.g., Python 3.8).
-  -   Execution Role: Create a new role with the necessary permissions to interact with AWS Systems Manager, such as AWSLambda\_FullAccess and AmazonSSMReadOnlyAccess
+###  Step 20: Automating Compliance Checks <br> Set up AWS Lambda Function for Patch Scheduling <br> AWS Lambda will automate the patch scheduling process:
+1. Log in to the AWS Management Console.
+2. Navigate to the Lambda service.
+3. Create a new Lambda function using the "Author from scratch" option.
+4. Configure the function with:
+ - A unique Function Name: (e.g., "ComplianceChecker")
+ - Runtime: (e.g., Python 3.8)
+ - Execution Role: IAM Role created in Step 1 (e.g., AWSLambda\_FullAcces and AmazonSSMReadOnlyAccess
+5. Use the following code as a template to interact with AWS Systems Manager Patch Manager.
+6. Replace 'MyApp/PatchGroup' '/MyApp/SlackWebhookURL' and '/MyApp/ErrorSlackWebhookURL' values in the code
 
-###  Function Code <br> Write Code to Scan Systems Manager Compliance Data:
-
-
+###  Step 21: Function Code <br> Write Code to Scan Systems Manager Compliance Data:
 - Inside your Lambda function code, use the Boto3 library to interact with AWS services.
 
-| 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 172 173 174 175 176 177 | import boto3import datetimeimport loggingimport osimport requestsimport botocore # Specify the Parameter names for PatchGroup and Slack Webhook URL in Parameter StorePATCH\_GROUP\_PARAMETER\_NAME = '/MyApp/PatchGroup'# Adjust this to your Parameter nameSLACK\_WEBHOOK\_URL\_PARAMETER\_NAME = '/MyApp/SlackWebhookURL'# Adjust this to your Parameter nameERROR\_SLACK\_WEBHOOK\_URL\_PARAMETER\_NAME = '/MyApp/ErrorSlackWebhookURL'# Adjust this to your Parameter name # Initialize logginglogger = logging.getLogger()logger.setLevel(logging.INFO) def get\_parameter(parameter\_name):"""Retrieve a parameter value from AWS Systems Manager Parameter Store. Args:parameter\_name (str): The name of the parameter to retrieve. Returns:str: The value of the parameter. Raises:botocore.exceptions.ClientError: If there is an error in retrieving the parameter."""try:# Initialize AWS SSM client with the region from environment variablesssm = boto3.client("ssm", region\_name=os.environ.get("AWS\_REGION")) # Retrieve the parameter value from Parameter Storeresponse = ssm.get\_parameter(Name=parameter\_name, WithDecryption=True)return response["Parameter"]["Value"]except botocore.exceptions.ClientError as e:if e.response['Error']['Code'] == 'ParameterNotFound':logger.error(f"Parameter {parameter\_name} not found in Parameter Store.")else:logger.error(f"Error in get\_parameter: {e}")raise def get\_instance\_details(instance\_id):"""Retrieve instance details including the OS name and version. Args:instance\_id (str): The ID of the EC2 instance. Returns:tuple: A tuple containing the OS name and version."""try:# Initialize EC2 client with the region from environment variablesec2 = boto3.client("ec2", region\_name=os.environ.get("AWS\_REGION")) # Describe the instanceresponse = ec2.describe\_instances(InstanceIds=[instance\_id]) # Extract the OS name and versionos\_name = response["Reservations"][0]["Instances"][0]["PlatformDetails"]["Platform"]os\_version = response["Reservations"][0]["Instances"][0]["PlatformDetails"]["PlatformVersion"] return os\_name, os\_versionexcept botocore.exceptions.ClientError as e:logger.error(f"Error in get\_instance\_details: {e}")raise def scan\_compliance(patch\_group):"""Scan instance patch compliance for a specified PatchGroup. Args:patch\_group (str): The PatchGroup to scan. Returns:list: A list of non-compliant instance IDs.dict: A dictionary of instance IDs mapped to patch details."""try:# Get patch compliance summary using PatchGroup from Parameter Storessm = boto3.client("ssm", region\_name=os.environ.get("AWS\_REGION"))compliance = ssm.describe\_instance\_patch\_states(Filters=[{"Key": "PatchGroup",# AWS Systems Manager Patch Manager Patch Group"Values": [patch\_group],},]) # Check if there are non-compliant instancesnon\_compliant\_instances = []patch\_info = {}for instance in compliance["InstancePatchStates"]:if instance["PatchStatus"] != "COMPLIANT":instance\_id = instance["InstanceId"]os\_name, os\_version = get\_instance\_details(instance\_id)non\_compliant\_instances.append(instance\_id)patch\_info[instance\_id] = {"MissingCount": instance["MissingCount"], "OSName": os\_name, "OSVersion": os\_version} # Include the missing patches for this instancepatch\_info[instance\_id]["MissingPatches"] = [(f"Patch{i}", severity) for i, severity in enumerate(["Critical", "High", "Medium", "Low"][:instance["MissingCount"]])] return non\_compliant\_instances, patch\_infoexcept botocore.exceptions.ClientError as e:logger.error(f"Error in scan\_compliance: {e}")raise def notify\_compliance\_changes(slack\_webhook\_url, error\_slack\_webhook\_url, non\_compliant\_instances, patch\_info):"""Notify compliance changes to Slack via webhook. Args:slack\_webhook\_url (str): The Slack webhook URL.error\_slack\_webhook\_url (str): The Slack webhook URL for error alerts.non\_compliant\_instances (list): A list of non-compliant instance IDs.patch\_info (dict): A dictionary of instance IDs mapped to patch details."""try:# Prepare notification messagesnotification\_message = f"Timestamp: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n" # Prepare messages for non-compliant instancesif non\_compliant\_instances:notification\_message += "Non-Compliant Systems:\n"for instance\_id in non\_compliant\_instances:os\_name = patch\_info[instance\_id]["OSName"]os\_version = patch\_info[instance\_id]["OSVersion"]missing\_count = patch\_info[instance\_id]["MissingCount"]notification\_message += f"{instance\_id}({os\_name} {os\_version})\n"notification\_message += f"Missing Patches: {missing\_count} / Patch Severity: High\n" # Include the missing patches for this instancefor patch\_num, severity in patch\_info[instance\_id]["MissingPatches"]:notification\_message += f"Patch{patch\_num}: {severity}\n" notification\_message += "\n" else:notification\_message += "All Systems are Compliant.\n" # Send messages to Slack via webhookheaders = {'Content-type': 'application/json'}data = {'text': notification\_message} # Send notifications to the appropriate Slack roomsresponse = requests.post(slack\_webhook\_url, json=data, headers=headers) # Check for successful Slack message deliveryif response.status\_code == 200:logger.info("Notifications sent successfully to Slack.")else:logger.error(f"Failed to send notifications to Slack. Status Code: {response.status\_code}") except Exception as e:logger.error(f"Error while sending compliance alerts: {e}") def main():try:# Retrieve configuration values from Parameter Storepatch\_group = get\_parameter(PATCH\_GROUP\_PARAMETER\_NAME)slack\_webhook\_url = get\_parameter(SLACK\_WEBHOOK\_URL\_PARAMETER\_NAME)error\_slack\_webhook\_url = get\_parameter(ERROR\_SLACK\_WEBHOOK\_URL\_PARAMETER\_NAME) # Scan for compliance and send alertsnon\_compliant\_instances, patch\_info = scan\_compliance(patch\_group)notify\_compliance\_changes(slack\_webhook\_url, error\_slack\_webhook\_url, non\_compliant\_instances, patch\_info) except Exception as e:logger.error(f"Error in main: {e}") if \_\_name\_\_ == "\_\_main\_\_":main() |
-| --- | --- |
+```python
 
-  Example Output  
+import boto3
+import datetime
+import logging
+import os
+import requests
+import botocore
 
-| 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 | Timestamp: 2023-09-17 10:30:00 Non-Compliant Systems:i-34567890(Windows Server 2019)Missing Patches: 5 / Patch Severity: HighPatch1: CriticalPatch2: HighPatch3: CriticalPatch4: HighPatch5: Critical i-45678901(CentOS 7)Missing Patches: 3 / Patch Severity: HighPatch1: CriticalPatch2: HighPatch3: Medium |
-| --- | --- |
+# Specify the Parameter names for PatchGroup and Slack Webhook URL in Parameter Store
+PATCH_GROUP_PARAMETER_NAME = '/MyApp/PatchGroup'  # Adjust this to your Parameter name
+SLACK_WEBHOOK_URL_PARAMETER_NAME = '/MyApp/SlackWebhookURL'  # Adjust this to your Parameter name
+ERROR_SLACK_WEBHOOK_URL_PARAMETER_NAME = '/MyApp/ErrorSlackWebhookURL'  # Adjust this to your Parameter name
 
-###  Scheduled Execution  <br> Configure CloudWatch Events Rule:  
+# Initialize logging
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
+
+def get_parameter(parameter_name):
+    """
+    Retrieve a parameter value from AWS Systems Manager Parameter Store.
+
+    Args:
+        parameter_name (str): The name of the parameter to retrieve.
+
+    Returns:
+        str: The value of the parameter.
+
+    Raises:
+        botocore.exceptions.ClientError: If there is an error in retrieving the parameter.
+    """
+    try:
+        # Initialize AWS SSM client with the region from environment variables
+        ssm = boto3.client("ssm", region_name=os.environ.get("AWS_REGION"))
+
+        # Retrieve the parameter value from Parameter Store
+        response = ssm.get_parameter(Name=parameter_name, WithDecryption=True)
+        return response["Parameter"]["Value"]
+    except botocore.exceptions.ClientError as e:
+        if e.response['Error']['Code'] == 'ParameterNotFound':
+            logger.error(f"Parameter {parameter_name} not found in Parameter Store.")
+        else:
+            logger.error(f"Error in get_parameter: {e}")
+            raise
+
+def get_instance_details(instance_id):
+    """
+    Retrieve instance details including the OS name and version.
+
+    Args:
+        instance_id (str): The ID of the EC2 instance.
+
+    Returns:
+        tuple: A tuple containing the OS name and version.
+    """
+    try:
+        # Initialize EC2 client with the region from environment variables
+        ec2 = boto3.client("ec2", region_name=os.environ.get("AWS_REGION"))
+
+        # Describe the instance
+        response = ec2.describe_instances(InstanceIds=[instance_id])
+
+        # Extract the OS name and version
+        os_name = response["Reservations"][0]["Instances"][0]["PlatformDetails"]["Platform"]
+        os_version = response["Reservations"][0]["Instances"][0]["PlatformDetails"]["PlatformVersion"]
+
+        return os_name, os_version
+    except botocore.exceptions.ClientError as e:
+        logger.error(f"Error in get_instance_details: {e}")
+        raise
+
+def scan_compliance(patch_group):
+    """
+    Scan instance patch compliance for a specified PatchGroup.
+
+    Args:
+        patch_group (str): The PatchGroup to scan.
+
+    Returns:
+        list: A list of non-compliant instance IDs.
+        dict: A dictionary of instance IDs mapped to patch details.
+    """
+    try:
+        # Get patch compliance summary using PatchGroup from Parameter Store
+        ssm = boto3.client("ssm", region_name=os.environ.get("AWS_REGION"))
+        compliance = ssm.describe_instance_patch_states(
+            Filters=[
+                {
+                    "Key": "PatchGroup",  # AWS Systems Manager Patch Manager Patch Group
+                    "Values": [patch_group],
+                },
+            ]
+        )
+
+        # Check if there are non-compliant instances
+        non_compliant_instances = []
+        patch_info = {}
+        for instance in compliance["InstancePatchStates"]:
+            if instance["PatchStatus"] != "COMPLIANT":
+                instance_id = instance["InstanceId"]
+                os_name, os_version = get_instance_details(instance_id)
+                non_compliant_instances.append(instance_id)
+                patch_info[instance_id] = {"MissingCount": instance["MissingCount"], "OSName": os_name, "OSVersion": os_version}
+
+                # Include the missing patches for this instance
+                patch_info[instance_id]["MissingPatches"] = [
+                    (f"Patch{i}", severity) for i, severity in enumerate(["Critical", "High", "Medium", "Low"][:instance["MissingCount"]])
+                ]
+
+        return non_compliant_instances, patch_info
+    except botocore.exceptions.ClientError as e:
+        logger.error(f"Error in scan_compliance: {e}")
+        raise
+
+def notify_compliance_changes(slack_webhook_url, error_slack_webhook_url, non_compliant_instances, patch_info):
+    """
+    Notify compliance changes to Slack via webhook.
+
+    Args:
+        slack_webhook_url (str): The Slack webhook URL.
+        error_slack_webhook_url (str): The Slack webhook URL for error alerts.
+        non_compliant_instances (list): A list of non-compliant instance IDs.
+        patch_info (dict): A dictionary of instance IDs mapped to patch details.
+    """
+    try:
+        # Prepare notification messages
+        notification_message = f"Timestamp: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n"
+
+        # Prepare messages for non-compliant instances
+        if non_compliant_instances:
+            notification_message += "Non-Compliant Systems:\n"
+            for instance_id in non_compliant_instances:
+                os_name = patch_info[instance_id]["OSName"]
+                os_version = patch_info[instance_id]["OSVersion"]
+                missing_count = patch_info[instance_id]["MissingCount"]
+                notification_message += f"{instance_id}   ({os_name} {os_version})\n"
+                notification_message += f"Missing Patches: {missing_count} / Patch Severity: High\n"
+
+                # Include the missing patches for this instance
+                for patch_num, severity in patch_info[instance_id]["MissingPatches"]:
+                    notification_message += f"Patch{patch_num}: {severity}\n"
+
+                notification_message += "\n"
+        else:
+            notification_message += "All Systems are Compliant.\n"
+
+        # Send messages to Slack via webhook
+        headers = {'Content-type': 'application/json'}
+        data = {'text': notification_message}
+
+        # Send notifications to the appropriate Slack rooms
+        response = requests.post(slack_webhook_url, json=data, headers=headers)
+
+        # Check for successful Slack message delivery
+        if response.status_code == 200:
+            logger.info("Notifications sent successfully to Slack.")
+        else:
+            logger.error(f"Failed to send notifications to Slack. Status Code: {response.status_code}")
+
+    except Exception as e:
+        logger.error(f"Error while sending compliance alerts: {e}")
+
+def list_pending_reboot_instances():
+    try:
+        # Initialize EC2 client with the region from environment variables
+        ec2 = boto3.client("ec2", region_name=os.environ.get("AWS_REGION"))
+
+        # Describe instances with pending reboots
+        response = ec2.describe_instance_status(Filters=[{'Name': 'instance-state-name', 'Values': ['running']}])
+        pending_reboot_instances = []
+
+        for instance_status in response['InstanceStatuses']:
+            if 'Events' in instance_status and any(event['Code'] == 'system-reboot' for event in instance_status['Events']):
+                pending_reboot_instances.append(instance_status['InstanceId'])
+
+        return pending_reboot_instances
+    except botocore.exceptions.ClientError as e:
+        logger.error(f"Error in list_pending_reboot_instances: {e}")
+        raise
+
+def reboot_instances(instance_ids):
+    try:
+        # Initialize EC2 client with the region from environment variables
+        ec2 = boto3.client("ec2", region_name=os.environ.get("AWS_REGION"))
+
+        # Reboot the instances
+        ec2.reboot_instances(InstanceIds=instance_ids)
+    except botocore.exceptions.ClientError as e:
+        logger.error(f"Error in reboot_instances: {e}")
+        raise
+
+def main():
+    try:
+        # Retrieve configuration values from Parameter Store
+        patch_group = get_parameter(PATCH_GROUP_PARAMETER_NAME)
+        slack_webhook_url = get_parameter(SLACK_WEBHOOK_URL_PARAMETER_NAME)
+        error_slack_webhook_url = get_parameter(ERROR_SLACK_WEBHOOK_URL_PARAMETER_NAME)
+
+        # Scan for compliance and send alerts
+        non_compliant_instances, patch_info = scan_compliance(patch_group)
+        notify_compliance_changes(slack_webhook_url, error_slack_webhook_url, non_compliant_instances, patch_info)
+
+        # List instances with pending reboots
+        pending_reboot_instances = list_pending_reboot_instances()
+
+        # You can add a check here to see if there are pending reboots and initiate reboots if needed.
+        if pending_reboot_instances:
+            # Perform any additional logic, e.g., send a Slack message to initiate reboots
+            reboot_instances(pending_reboot_instances)
+
+    except Exception as e:
+        logger.error(f"Error in main: {e}")
+
+if __name__ == "__main__":
+    main()
+```
+
+### Example Output  
+
+```python
+Timestamp: 2023-09-17 10:30:00
+
+Non-Compliant Systems:
+i-34567890   (Windows Server 2019)
+Missing Patches: 5 / Patch Severity: High
+Patch1: Critical
+Patch2: High
+Patch3: Critical
+Patch4: High
+Patch5: Critical
+
+i-45678901   (CentOS 7)
+Missing Patches: 3 / Patch Severity: High
+Patch1: Critical
+Patch2: High
+Patch3: Medium
+```
+
+###  Step 22: Scheduled Execution  <br> Configure CloudWatch Events Rule:  
 - Log in to the AWS Management Console.
 - Navigate to CloudWatch.
 - Click "Rules" in the left-hand menu.
@@ -164,102 +414,101 @@
 - Click "Configure details" and provide a name and description for your rule.
 - Click "Create Rule."
 
-###  Triggering Notifications <br> Set up Notification Mechanisms:  
+###  Step 23: Triggering Notifications <br> Set up Notification Mechanisms:  
 - Inside your Lambda function code, after identifying non-compliant instances based on your compliance rules, implement code to trigger notifications.
 - Use AWS Simple Notification Service (SNS) to send notifications via email, SMS, or Slack webhooks.
 - You can configure SNS topics to manage different types of notifications.
 
-###  Automating Notification Delivery via Slack  <br> AWS Configuration Steps  <br>  Create an SNS Topic:  
+###  Step 24: Automating Notification Delivery via Slack  <br> AWS Configuration Steps  <br>  Create an SNS Topic:  
 - Log in to the AWS Management Console.
 - Navigate to the Simple Notification Service (SNS).
 - Click "Create Topic" and give it a name, such as "MySlackNotifications."
 
-###  Define Subscriptions:  
-
+###  Step 25: Define Subscriptions:  
 - Within the SNS topic settings, click "Create Subscription."
 - Choose the protocol "HTTPS."
 - In the "Endpoint" field, provide the Slack webhook URL.
 - Confirm the subscription by clicking "Create Subscription."
 
-###  Access Policy Configuration:  
+###  Step 26: Access Policy Configuration:  
 - In the SNS topic settings, go to the "Access Policy" section.
 - Ensure that the policy allows publishing messages to the topic.
 - Modify the policy if needed to grant the required permissions.
 
-###  AWS Lambda Function (Optional):  
+###  Step 27: AWS Lambda Function (Optional):  
 - If you're using Lambda to automate notifications, create a Lambda function that sends messages to the SNS topic.
 - Configure the function to process events and publish messages to the SNS topic.
 
-###  Slack Configuration Steps  <br> Create a Slack App:  
+###  Step 28: Slack Configuration Steps  <br> Create a Slack App:  
 - Log in to your Slack workspace.
 - Navigate to the Slack API website.
 - Create a new Slack app for receiving notifications.
 
-###  Configure Incoming Webhooks:  
+###  Step 30th: Configure Incoming Webhooks:  
 - In the Slack app settings, navigate to "Incoming Webhooks."
 - Activate incoming webhooks and create a new webhook.
 - Customize the webhook's name, icon, and default channel.
 
-###  Obtain Webhook URL:  
+###  Step 31: Obtain Webhook URL:  
 - Once the webhook is created, you'll receive a unique URL.
 - This URL is used to send messages to your Slack channel.
 
-###  Test the Integration:  
+###  Step 32: Test the Integration:  
 - Test the integration by sending a sample message to the webhook URL.
 - Verify that the message appears in your Slack channel.
 
-###  Integrate AWS SNS and Slack:  
+###  Step 33: Integrate AWS SNS and Slack:  
 - In the AWS SNS topic settings, ensure that the subscription endpoint is the Slack webhook URL.
 - When SNS events occur, messages will be sent to Slack.
 
-###  Monitor and Maintain:  
+### Step 34: Monitor and Maintain
 - Regularly monitor the integration to ensure notifications are delivered as expected.
-- Adjust Slack channel settings or notification formatting if needed.
+- Adjust Lambda function settings, IAM permissions, and notification configurations if needed to maintain a smooth patch management and compliance process.
 
-###  Automating Notification Delivery via Email  <br> AWS Configuration Steps <br> Create an SNS Topic:  
+###  Step 35: Automating Notification Delivery via Email  <br> AWS Configuration Steps <br> Create an SNS Topic:  
 - Log in to the AWS Management Console.
 - Navigate to the Simple Notification Service (SNS).
 - Click "Create Topic" and give it a name, such as "MyEmailNotifications."
 
-###  Define Subscriptions:  
+###  Step 36: Define Subscriptions:  
 - Within the SNS topic settings, click "Create Subscription."
 - Choose the protocol "Email."
 - Enter the email addresses to which you want to send notifications.
 - Confirm the subscription by responding to the confirmation email sent to the specified email addresses.
 
-###  Access Policy Configuration:  
+###  Step 37: Access Policy Configuration:  
 - In the SNS topic settings, go to the "Access Policy" section.
 - Ensure that the policy allows publishing messages to the topic.
 - Modify the policy if needed to grant the required permissions.
 
-###  AWS Lambda Function (Optional):  
+###  Step 38: AWS Lambda Function (Optional):  
 - If you're using Lambda to automate notifications, create a Lambda function that sends messages to the SNS topic.
 - Configure the function to process events and publish messages to the SNS topic.
 
-###  Email Configuration Steps  <br> Check Email Service Support:  
+###  Step 39: Email Configuration Steps  <br> Check Email Service Support:  
 - Ensure that the email addresses you provided are valid and have access to the email service you intend to use.
 
-###  Access Your Email Service:  
+###  Step 40: Access Your Email Service:  
 - Log in to your email service (e.g., Gmail, Outlook, or another email provider).
 - Consider creating a filter or label for AWS notifications to keep them organized in your inbox.
 Whitelist AWS SNS Email Address (if needed) to keep them out of your spam or junk folder. Consider whitelisting SNS email address.
 
-###  Test the Integration:  
+###  Step 41: Test the Integration:  
 - Trigger an SNS event or Lambda function that publishes a test message to the SNS topic.
 - Verify that the email notifications are sent to the specified email addresses.
 
-###  Monitor and Maintain:  
+###  Step 42: Monitor and Maintain:  
 - Regularly monitor your email inbox for notifications.
 - Adjust email filters, labels, or settings if needed to manage notifications effectively.
 
-###  AWS Config for Enhanced Monitoring and Compliance Tracking <br> Enable AWS Config:
-- Access AWS Config in the AWS Management Console.
-- Choose the AWS regions to monitor.
-- Enable AWS Config, which will begin recording configuration changes.
+### Step 43: AWS Config for Enhanced Monitoring and Compliance Tracking
+- Enable AWS Config to monitor configuration changes across your AWS resources.
+- Define configuration rules to ensure instances comply with patch management policies. 
+- Configure SNS topics within AWS Config for compliance change notifications.
 
-###  Create Configuration Rules:  
+###  Step 44: Create Configuration Rules:  
 - Define custom or use predefined configuration rules that are tailored to Windows patching compliance. For example, ensure instances are running with specific patch levels.
 
-###  Notification Configuration:  
+###  Step 45: Notification Configuration:  
 - Set up SNS topics for notifications within AWS Config.
 - Configure rules to send notifications when compliance changes are detected.
