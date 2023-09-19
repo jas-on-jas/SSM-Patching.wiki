@@ -21,7 +21,8 @@
 7. Attach policies such as AWSLambda_FullAccess and AmazonSSMReadOnlyAccess to this role.
 8. Complete the role creation process.
 
-### Step 2: Automating installation and updating of the SSM Agent using State Manager; Create a custom association document
+### Step 2: Automating installation and updating of the SSM Agent using State Manager
+ - Create a custom association document
 1. Open the AWS Management Console.
 2. Navigate to AWS Systems Manager.
 3. In the left navigation pane, choose "State Manager."
